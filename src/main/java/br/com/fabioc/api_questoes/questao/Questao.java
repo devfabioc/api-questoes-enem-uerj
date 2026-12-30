@@ -12,6 +12,9 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 @Table(name = "questao")
@@ -35,8 +38,9 @@ public class Questao {
     @Column(nullable = false)
     private Integer ano;
 
-    @Column(nullable = false, length = 100)
-    private String tema;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "tema_id", nullable = false)
+    private Tema tema;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 10)
